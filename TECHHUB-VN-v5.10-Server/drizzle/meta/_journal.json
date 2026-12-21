@@ -43,6 +43,13 @@
       "when": 1795566719246,
       "tag": "0005_lesson_media",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797818981177,
+      "tag": "0006_direct_exchange",
+      "breakpoints": true
     }
   ]
 }
