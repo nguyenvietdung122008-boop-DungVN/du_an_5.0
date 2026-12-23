@@ -1,4 +1,6 @@
-# 1. Bản chất và tầm nhìn dự án
+# Phạm vi dự án TECHHUB VN v5.10.0
+
+## 1. Bản chất và tầm nhìn dự án
 
 TECHHUB VN không đơn thuần là một website bán hàng.
 

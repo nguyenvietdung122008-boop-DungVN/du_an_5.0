@@ -1,6 +1,6 @@
-# TECHHUB VN v5.10 trên server riêng
+# TECHHUB VN v5.10.0 trên server riêng
 
-Gói này chứa mã nguồn TECHHUB VN v5.10, cấu hình Docker Compose và các câu lệnh để vận hành trên một VPS Linux. Bản tự lưu trữ dùng Next.js, SQLite và Caddy. Dữ liệu mẫu của ứng dụng có sẵn trong mã nguồn.
+Gói này chứa mã nguồn TECHHUB VN v5.10.0, cấu hình Docker Compose và các câu lệnh để vận hành trên một VPS Linux. Bản tự lưu trữ dùng Next.js, SQLite và Caddy. Dữ liệu mẫu của ứng dụng có sẵn trong mã nguồn.
 
 Bản server riêng tạo cơ sở dữ liệu mới khi khởi động. Bài viết, tài khoản đăng nhập và ảnh trên website ChatGPT Sites cần được di chuyển riêng nếu bạn muốn mang sang. Gói này dành cho cộng đồng riêng tư. Quản trị viên tạo tài khoản cho từng thành viên. Giỏ hàng và đơn hàng vẫn là chức năng trải nghiệm.
 
@@ -132,10 +132,16 @@ Với hệ điều hành khác hoặc máy đã có một bản Docker từ kho 
 
 ## Bước 2 — Tải và giải nén
 
-Tải `TECHHUB-VN-v5.10-Server.zip` về máy. Trong Terminal hoặc PowerShell trên máy của bạn, đi đến thư mục chứa ZIP rồi chạy. Đổi `USER` và `IP_VPS` thành tài khoản SSH và địa chỉ thật của bạn.
+Chạy lệnh sau từ thư mục gốc của kho `du_an_5.0` để đóng gói phiên bản hiện tại:
 
 ```bash
-scp TECHHUB-VN-v5.10-Server.zip USER@IP_VPS:~/
+git archive --format=zip --output=TECHHUB-VN-v5.10.0-Server.zip HEAD TECHHUB-VN-v5.10-Server
+```
+
+Đổi `USER` và `IP_VPS` thành tài khoản SSH và địa chỉ VPS của bạn.
+
+```bash
+scp TECHHUB-VN-v5.10.0-Server.zip USER@IP_VPS:~/
 ssh USER@IP_VPS
 ```
 
@@ -143,9 +149,8 @@ Sau khi SSH vào VPS:
 
 ```bash
 sudo apt install -y unzip
-unzip ~/TECHHUB-VN-v5.10-Server.zip -d ~/
+unzip ~/TECHHUB-VN-v5.10.0-Server.zip -d ~/
 cd ~/TECHHUB-VN-v5.10-Server
-cp .env.example .env
 nano .env
 ```
 
@@ -218,12 +223,12 @@ Giữ bản sao ở nơi bạn quản lý. File chứa cả tài khoản, phiên
 Đây là cách mở website riêng cho máy của bạn trước khi thiết lập DNS. Từ thư mục mã nguồn **trên VPS**:
 
 ```bash
-sudo docker build -t techhub-vn:v5.10 .
+sudo docker build -t techhub-vn:v5.10.0 .
 sudo docker run -d --name techhub-vn-test \
   -p 127.0.0.1:3000:3000 \
   -e TECHHUB_ORIGIN=http://localhost:3000 \
   -v techhub-vn-test-data:/app/data \
-  techhub-vn:v5.10
+  techhub-vn:v5.10.0
 sudo docker exec techhub-vn-test node deployment/accounts.mjs owner
 ```
 

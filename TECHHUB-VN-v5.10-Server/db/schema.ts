@@ -24,3 +24,38 @@ export const lessonMedia = sqliteTable('lesson_media', {
     image: text('image'),
     video: text('video'),
 });
+
+export const exchangeItems = sqliteTable('exchange_items', {
+    id: text('id').primaryKey().notNull(),
+    owner: text('owner').notNull().references(() => users.id),
+    title: text('title').notNull(),
+    description: text('description').notNull(),
+    wanted: text('wanted').notNull().default(''),
+    status: text('status', { enum: ['open', 'exchanged', 'withdrawn'] }).notNull().default('open'),
+    createdAt: text('created_at').notNull(),
+}, t => [index('exchange_items_status_time').on(t.status, t.createdAt), index('exchange_items_owner').on(t.owner)]);
+
+export const exchanges = sqliteTable('exchanges', {
+    id: text('id').primaryKey().notNull(),
+    offeredItem: text('offered_item').notNull().references(() => exchangeItems.id),
+    requestedItem: text('requested_item').notNull().references(() => exchangeItems.id),
+    proposer: text('proposer').notNull().references(() => users.id),
+    recipient: text('recipient').notNull().references(() => users.id),
+    proposerAccepted: integer('proposer_accepted', { mode: 'boolean' }).notNull().default(false),
+    recipientAccepted: integer('recipient_accepted', { mode: 'boolean' }).notNull().default(false),
+    status: text('status', { enum: ['pending', 'agreed', 'cancelled'] }).notNull().default('pending'),
+    updatedAt: text('updated_at').notNull(),
+}, t => [
+    index('exchanges_proposer_time').on(t.proposer, t.updatedAt),
+    index('exchanges_recipient_time').on(t.recipient, t.updatedAt),
+    index('exchanges_offered_status').on(t.offeredItem, t.status),
+    index('exchanges_requested_status').on(t.requestedItem, t.status),
+]);
+
+export const exchangeMessages = sqliteTable('exchange_messages', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    exchangeId: text('exchange_id').notNull().references(() => exchanges.id),
+    sender: text('sender').notNull().references(() => users.id),
+    body: text('body').notNull(),
+    createdAt: text('created_at').notNull(),
+}, t => [index('exchange_messages_thread').on(t.exchangeId, t.id)]);
